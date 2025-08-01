@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Letter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      font-family: 'Georgia', serif;
+      height: 100vh;
+      overflow-y: scroll;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fffafc;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-top: 100px;
+      margin-bottom: 100px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      background-color: #e63946;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin: 10px;
+    }
+
+    button:hover {
+      background-color: #c9184a;
+    }
+
+    .letter {
+      display: none;
+      color: #333;
+      text-align: left;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .letter h1 {
+      color: #d6336c;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .visible {
+      display: block;
+    }
+
+    #message {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #d6336c;
+      text-align: center;
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 40px;
+      animation: floatEffect 2s ease-in-out forwards;
+      left: 50%;
+      top: 60%;
+      transform: translateX(-50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatEffect {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -250px) scale(1.5);
+      }
+    }
+
+    #countdown {
+      font-size: 2rem;
+      color: #e63946;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="container">
+    <div id="countdown">Ready in 3...</div>
+    <button id="startBtn" class="hidden">Start</button>
+
+    <div class="letter hidden" id="loveLetter">
+      <h1>Happy 1st Monthsary Mahal,</h1>
+      <p>
+        I am so thankful mahal that you came into my life. I will keep telling you over and over that I will never get tired of truly loving you.<br>
+        Sa walang sawang support sa akin, I'm so grateful that I met you. I love you so much mahal simula una hanggang dulo ikaw at ikaw lang pipiliin ko 
+        never ako magsasawang mahalin and suyuin ka mahal <br><br>
+        Sorry sa mga pagkakamali ko sayo, gagawin ko yung best ko para baguhin yung mga ikakasira sa relationship natin thank you sa walang sawang pagiintindi sakin,
+      alam ko naman marami akong pagkukulang sayo, thank you sa pag help sakin na baguhin yung mga bagay na hindi ko alam na isa pala yun sa makakasira ng relationship natin
+      sobrang thankful ko sayo hindi dahil maganda ka, mas older ka, and lalong hindi dahil may pera ka, sobrang thankful ko sayo dahil pinapafeel mo sakin na takot kang mawala ako and 
+      minamahal mo ako ng totoo and never mo akong lolokohin, always kitang susuyuin kahit topakin toyoin ka araw araw mahal never kitang papabayaan mahal thank you kasi nakikinig ka sa mga sinasabi ko sayo 
+      and sumusunod ka po, thank you mahal kasi ikaw nagiging pahinga ko sa tuwing pagod ako suyuin ka este mag basketball.
+        
+        Thank you sa mga papogi mong gifts sobrang na appreciate kita sa mga gift mo mahal and lalo na sa mga time na binibigay mo for me mahal i love you hindi ako magsasawang mahalin ka 
+        kung mawawala ka pa hindi na ako maghahanap pa.  <br>
+        I love you so much Mahal, sobrang saya ko kasi ssobrang close mo na kila mama ramdam kong mahal ka nila kada request mo ng food ginagawa ni mama 
+        sobrang comfy mo na sa fam ko mahal, kaya next time pag nandito ka sa house then kukuha ka lang water wag ka na po mag utos ha, okay ? 
+        sorry mahal eto lang kinaya hahaha wala pang baon mahal now ko na ginawa kasi wala pa talaga mahal eh ayaw ko naman pong nag eexpect ka but 
+        bawi ako sayo lablab wala pang pasok mahal hindi pa makaipon promise babawi ako sayo! I LOVE YOU<br><br>
+        I just wanted you to know... I choose you. Every single day. Forever and always.<br><br>
+        With all my heart,<br>
+        <strong>Your sweetie Boyfriend hihi paihi i love you eto na yung secret.</strong>
+      </p>
+
+      <h2>Would you date me?</h2>
+      <button id="yesButton">Yes</button>
+      <button id="noButton">No</button>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const loveLetter = document.getElementById('loveLetter');
+    const yesBtn = document.getElementById('yesButton');
+    const noBtn = document.getElementById('noButton');
+    const message = document.getElementById('message');
+    const countdown = document.getElementById('countdown');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // Countdown logic
+    let count = 3;
+    const timer = setInterval(() => {
+      count--;
+      if (count === 0) {
+        clearInterval(timer);
+        countdown.style.display = 'none';
+        startBtn.classList.remove('hidden');
+      } else {
+        countdown.innerText = `Ready in ${count}...`;
+      }
+    }, 1000);
+
+    startBtn.addEventListener('click', () => {
+      startBtn.style.display = 'none';
+      loveLetter.classList.remove('hidden');
+      loveLetter.classList.add('visible');
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.innerHTML = 'I LOVE YOU OTW NA MAHAL! ❤️💋';
+
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerText = Math.random() > 0.5 ? '❤️' : '💋';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = (50 + Math.random() * 30) + '%';
+         heart.className = 'floating-heart';
+        heart.innerText = Math.random() > 0.5 ? '❤️' : '💋';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = (50 + Math.random() * 30) + '%';
+        heart.className = 'floating-heart';
+        heart.innerText = Math.random() > 0.5 ? '❤️' : '💋';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = (50 + Math.random() * 30) + '%';
+         heart.className = 'floating-heart';
+        heart.innerText = Math.random() > 0.5 ? '❤️' : '💋';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = (50 + Math.random() * 30) + '%';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+      }
+    });
+
+    noBtn.addEventListener('click', () => {
+      alert('ERROR: Mali ka. Ulitin mo sagot mo 😡');
+      
+    });
+  </script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('autoplay') === 'true') {
+      countdown.style.display = 'none';
+      startBtn.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
